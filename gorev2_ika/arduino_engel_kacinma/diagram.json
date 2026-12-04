@@ -1,0 +1,27 @@
+
+{
+  "version": 1,
+  "author": "aday",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sensor", "top": -140, "left": 40, "attrs": { "distance": "100" } },
+    { "type": "wokwi-led", "id": "ledSol", "top": -100, "left": 330, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "ledSag", "top": -100, "left": 400, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 300, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 60, "left": 300, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "sensor:VCC", "uno:5V", "red", [] ],
+    [ "sensor:GND", "uno:GND.1", "black", [] ],
+    [ "sensor:TRIG", "uno:7", "green", [] ],
+    [ "sensor:ECHO", "uno:8", "green", [] ],
+    [ "uno:5", "r1:1", "green", [] ],
+    [ "r1:2", "ledSol:A", "green", [] ],
+    [ "ledSol:C", "uno:GND.2", "black", [] ],
+    [ "uno:9", "r2:1", "blue", [] ],
+    [ "r2:2", "ledSag:A", "blue", [] ],
+    [ "ledSag:C", "uno:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
