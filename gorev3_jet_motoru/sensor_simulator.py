@@ -1,6 +1,7 @@
 import time
 import random
 import csv
+from matplotlib.animation import writers
 import matplotlib.pyplot as plt
 
 # [YZ+DUZENLEME]
@@ -33,16 +34,16 @@ zamanlar = []
 rpmler = []
 
 f=open("sensor_verileri.csv", "w", newline="")
-writer = csv.writer(f)
+yazici = csv.writer(f)
 
 
 # [YZ+DUZENLEME]
-writer.writerow(["zaman", "rpm", "sicaklik", "itki", "yakit"])
+yazici.writerow(["zaman", "rpm", "sicaklik", "itki", "yakit"])
 for i in range(600):
     t = i * 0.1
     veri = olc(t)
     rpm, sicaklik, itki, yakit, carpan = veri
-    writer.writerow([round(t, 1), round(rpm, 1), round(sicaklik, 1), round(itki, 1), round(yakit, 1)])
+    yazici.writerow([round(t, 1), round(rpm, 1), round(sicaklik, 1), round(itki, 1), round(yakit, 1)])
     zamanlar.append(t)
     rpmler.append(rpm)
     if i % 5 == 0:  
